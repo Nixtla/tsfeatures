@@ -113,7 +113,8 @@ def smape(y: np.array, y_hat:np.array) -> float:
     -------
     scalar: SMAPE
     """
-    scale = np.abs(y) + np.abs(y_hat)
+    # float, so that the 1e-3 below is not truncated to 0 for integer input
+    scale = (np.abs(y) + np.abs(y_hat)).astype(float)
     scale[scale == 0] = 1e-3
     smape = np.mean(np.abs(y - y_hat) / scale)
     smape = 200 * smape
